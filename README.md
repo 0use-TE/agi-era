@@ -1,6 +1,6 @@
 # AGI 时代要来了！我认为人类社会即将迎来一次彻底的改变
 
-> 在线阅读：[https://0use-te.github.io/agi-era/](https://0use-te.github.io/agi-era/)
+> 在线阅读：[https://0use.net/agi-era/](https://0use.net/agi-era/)
 
 最近，我越来越强烈地感觉到，AGI 时代真的要来了。
 
