@@ -1,511 +1,136 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" id="top">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AGI 时代要来了：人类社会即将被彻底掀桌</title>
-  <meta name="description" content="关于 AGI 时代、应试教育、通用机器人、UBI 与人类退下智慧神坛的直白思考。" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我对未来的一点看法</title>
+  <link rel="icon" href="./favicon.ico?v=2" type="image/x-icon">
+  <meta name="description" content="最近很多人问我怎么看 AI 时代的工作、教育和生活。我就来说一说。">
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #22262c;
-      --text-muted: #59636e;
-      --heading: #111418;
-      --accent: #d9381e;
-      --accent-soft: rgba(217, 56, 30, 0.08);
-      --border: rgba(31, 35, 40, 0.1);
-      --quote-bg: #f3f0ea;
-      --shadow: 0 8px 30px rgba(17, 20, 24, 0.05);
-      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --paper: #fff;
+      --ink: #24292f;
+      --muted: #57606a;
+      --rule: #d8dee4;
+      --thumb: #afb8c1;
+      color-scheme: light;
+      scrollbar-width: thin;
+      scrollbar-color: var(--thumb) var(--paper);
     }
-
-    [data-theme="dark"] {
-      --bg: #111317;
-      --surface: #181b21;
-      --text: #d7dce3;
-      --text-muted: #8b949e;
-      --heading: #f2f5f9;
-      --accent: #f97352;
-      --accent-soft: rgba(249, 115, 82, 0.13);
-      --border: rgba(240, 244, 248, 0.1);
-      --quote-bg: #1d2129;
-      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    :root[data-theme="dark"] {
+      --paper: #111317;
+      --ink: #d7dce3;
+      --muted: #a3abb5;
+      --rule: #30363d;
+      --thumb: #59636e;
+      color-scheme: dark;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.82;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    /* Reading progress bar */
-    .progress-bar {
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--thumb); border-radius: 8px; }
+    #reading-progress {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 0%;
+      inset: 0 0 auto;
+      z-index: 10;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent), #f59e0b);
-      z-index: 1000;
-      transition: width 0.08s linear;
+      background: var(--ink);
+      transform-origin: left;
+      transform: scaleX(0);
+      pointer-events: none;
     }
-
-    /* Top bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      border-bottom: 1px solid var(--border);
+    body {
+      margin: auto;
+      max-width: 720px;
+      padding: clamp(2rem, 5vw, 4rem) 1.3rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.8 "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.72rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 0.34rem 0.85rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Page layout */
-    .layout {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 2.75rem 1.5rem 5rem;
-      display: grid;
-      grid-template-columns: minmax(0, 700px) 240px;
-      justify-content: center;
-      gap: 3.5rem;
-      align-items: start;
-    }
-
-    /* Article header */
-    .hero {
-      margin-bottom: 2.25rem;
-      padding-bottom: 1.75rem;
-      border-bottom: 2px solid var(--heading);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.22rem 0.68rem;
-      border-radius: 4px;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(1.85rem, 3.8vw, 2.6rem);
-      line-height: 1.3;
-      color: var(--heading);
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.9rem;
-    }
-
-    .subtitle {
-      font-size: 1.02rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 1.15rem;
-    }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 1.1rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Article body */
-    article p {
-      font-size: 1.05rem;
-      margin-bottom: 1.05rem;
-      text-align: justify;
-      text-justify: inter-ideograph;
-    }
-
-    article strong {
-      color: var(--heading);
-      font-weight: 700;
-    }
-
-    article section {
-      margin-top: 2.5rem;
-      scroll-margin-top: 5rem;
-    }
-
-    article h2 {
-      font-family: var(--serif);
-      font-size: 1.36rem;
-      line-height: 1.4;
-      color: var(--heading);
-      font-weight: 700;
-      margin-bottom: 1rem;
-      padding-left: 0.85rem;
-      border-left: 4px solid var(--accent);
-    }
-
-    .highlight-quote {
-      margin: 1.65rem 0;
-      padding: 1.15rem 1.4rem;
-      background: var(--quote-bg);
-      border-left: 4px solid var(--accent);
-      border-radius: 0 10px 10px 0;
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--heading);
-      line-height: 1.75;
-    }
-
-    .highlight-quote p {
-      margin-bottom: 0;
-      font-size: inherit;
-      text-align: left;
-    }
-
-    /* Table of contents */
-    .toc {
-      position: sticky;
-      top: 4.8rem;
-      padding: 1.15rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .toc-title {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .toc ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .toc a {
-      display: block;
-      font-size: 0.83rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.24rem 0.5rem;
-      border-radius: 6px;
-      transition: color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .toc a:hover,
-    .toc a.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 600;
-    }
-
-    /* Footer */
-    footer {
-      max-width: 700px;
-      margin: 3rem auto 0;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Responsive */
-    @media (max-width: 980px) {
-      .layout {
-        grid-template-columns: minmax(0, 700px);
-        gap: 1.8rem;
-        padding-top: 1.8rem;
-      }
-
-      .toc {
-        position: static;
-        order: -1;
-      }
-
-      .toc ul {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 0.3rem 0.7rem;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .layout {
-        padding: 1.4rem 1.05rem 3.5rem;
-      }
-
-      article p {
-        font-size: 1rem;
-        text-align: left;
-      }
-
-      article h2 {
-        font-size: 1.22rem;
-      }
-    }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    header { margin-bottom: 1.6rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+    h1 { margin: 0; font-size: clamp(1.3rem, 5.7vw, 2rem); line-height: 1.4; }
+    button, footer { font: 14px/1.6 system-ui, sans-serif; color: var(--muted); }
+    button { border: 1px solid var(--rule); border-radius: 6px; background: transparent; padding: .25em .7em; cursor: pointer; white-space: nowrap; }
+    p { margin: 0 0 1em; }
+    a { color: inherit; text-decoration-color: var(--thumb); text-underline-offset: .23em; }
+    button:hover, a:hover { color: var(--ink); text-decoration: underline; }
+    h2 { margin: 2.2em 0 .85em; font-size: 1.24em; line-height: 1.55; }
+    figure { margin: 1.25em auto; max-width: 540px; }
+    figure img { display: block; width: 100%; height: auto; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+    @media (max-width: 540px) { body { font-size: 16px; } }
   </style>
+  <script>
+    const page = document.documentElement;
+    const key = 'agi-essay-theme';
+    page.dataset.theme = localStorage.getItem(key) ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
 </head>
 <body>
-  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">AGI 时代暴论</a>
-      <div class="topbar-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">深色</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <div class="layout" id="top">
-    <main>
-      <article>
-        <header class="hero">
-          <span class="eyebrow">Opinion · 2026</span>
-          <h1>AGI 时代要来了：人类社会即将被彻底掀桌</h1>
-          <p class="subtitle">从应试教育、白领淘汰、通用机器人到 UBI——当我们亲手造出更聪明的物种，旧世界的游戏规则一页都留不下。</p>
-          <div class="meta">
-            <span>作者：ouse</span>
-            <span>·</span>
-            <span>2026</span>
-            <span>·</span>
-            <span>阅读约 5 分钟</span>
-          </div>
-        </header>
-
-        <p>最近我越来越确定一件事：AGI 时代真的就在门口了，而绝大多数人连门缝里吹出来的风都没感觉到。现在聊 AI，很多人还停留在“它能不能写两行代码、画张图、帮我改改周报”的玩具阶段，太天真了。真正该让人睡不着觉的问题从来不是工具好不好用，而是当一个新物种在几乎所有认知领域全面碾压人类时，我们引以为傲的整套文明秩序还剩什么？这不是一次普通的工业升级，这是人类文明有史以来最彻底的一次掀桌。</p>
-
-        <section id="sec-1">
-          <h2>一、人类从来不是什么智慧巅峰，只是碰巧占了空位</h2>
-          <p>人类有个极度自恋的出厂设置：默认自己是地球上最聪明的物种，习惯站在万物之灵的宝座上俯视一切。我们造出了数学、物理和计算机，就真以为宇宙的智力天花板长着一张人类的脸。醒醒吧，根本没有任何证据证明人类是智慧的终点——我们在地球上赢，只是因为以前没有对手。</p>
-          <p>现在，我们亲手把对手造出来了。它不需要从零岁开始学说话，不需要花二十年读完小学到大学，更不需要靠一辈子的弯路去攒那点可怜的经验。它可以吞下人类几千年的知识总量，跨学科并行推演，一键复制成一万个分身，而且每过几个月就脱胎换骨一次。人类苦熬二十年才能摸到门槛的专家壁垒，在它眼里就是一次训练、一份权重。承认吧：<strong>人类压根不是智能演化的终极形态，我们大概率只是给新智能递火把的过渡物种。</strong></p>
-        </section>
-
-        <section id="sec-2">
-          <h2>二、中国式应试教育，正在沦为一场巨大的集体空转</h2>
-          <p>如果说 AGI 会先把哪座大山砸穿，中国式应试教育绝对排在前列。我们这一代人从小就被按着头走同一条流水线：上课、刷题、考试、排名、升学、找份体面工作，然后继续卷死身边的人。整个社会像复读机一样灌输同一套神话——只要分数够高、学历够亮，人生就稳了。</p>
-          <p>可这套神话的底层前提正在光速崩塌。当 AI 什么知识都懂、解题比满分状元更快更准，让一个孩子把人生最鲜活的十几年青春全耗在背诵、刷题、考证和争那几分排名上，除了批量制造高度听话的做题机器，到底还有什么意义？过去知识稀缺，老师和教材垄断了入口，学生不得不花十几年一点点啃；未来每个孩子打开屏幕就是顶级全科私教，不懂数学让 AI 拆解，想写代码、做游戏、造机器人、甚至从零开一家公司，AI 直接手把手带飞。</p>
-          <p>知识门槛一旦归零，靠记忆力和熟练度把人分出三六九等的选拔体系就是彻底的过时产物。<strong>把孩子最好的十几年锁在考场里刷排名，本质上是在用十九世纪的规训方式，批量生产二十一世纪最先被淘汰的零件。</strong>考试成绩好不代表有创造力，不擅长考试也不代表造不出牛逼的东西。未来真正值钱的，从来不是你背过多少标准答案，而是你能不能提出好问题、敢不敢动手折腾、会不会驾驭 AI，以及脑子里有没有一点不被标准答案驯化的独立思考。</p>
-        </section>
-
-        <section id="sec-3">
-          <h2>三、人类的学习速度，永远追不上 AI 的迭代</h2>
-          <p>这是最残酷的现实，甚至不是“再努力一点”就能解决的问题。把一个人从小学培养到大学毕业，至少需要十六年；而 AI 完成一次代际跨越，只需要几个月。一个学生吭哧吭哧学了四年计算机，等他拿着毕业证走出校门，AI 早就把整套开发流程接管了一大半，课本里背得滚瓜烂熟的技术栈早已成了古董。</p>
-          <p>今天刚啃完的新工具，明天就被新一代模型一键替代；今天熬夜考下来的证书，明年就变成废纸一张。这不是学生不够拼，也不是老师教得水，而是碳基生物的生长周期，在算法迭代面前根本不堪一击。过去我们信奉“终身学习、厚积薄发”，以为熬够十年就能筑起护城河。现在呢？你熬十年攒下的专业经验，AI 几个小时就能吃透，而且比你更稳、更快、还不要工资。人类赖以生存的知识红利，正在肉眼可见地归零。</p>
-        </section>
-
-        <section id="sec-4">
-          <h2>四、程序员、设计师、科研人员，只是第一批被端上桌的</h2>
-          <p>我自己就是做软件和机器人这行的，对这场海啸的体感比大多数人直接得多。以前做一个像样的软件，需要产品、设计、前后端、测试拉起一整个团队分工协作；现在 AI 已经能成块成块地吞掉开发任务，再往前走一步，一个人带着想法就能指挥 AI 完成设计、编码、测试到部署的全流程。</p>
-          <p>别以为这只是程序员的噩梦，这仅仅是开胃菜。设计、写作、翻译、财务、法律、科研、医学辅助——凡是靠读资料、攒经验、做信息处理的白领岗位，一个都跑不掉。一个 AI 系统可以全年无休、同时服务成千上万人，不需要五险一金，不需要情绪安抚，更不需要花几年时间慢慢培训。更恐怖的是，AI 已经开始参与研发下一代 AI 了。一旦机器接管了自我进化的接力棒，技术爆炸就会彻底脱离人类能理解的节奏，绝大多数知识工作者只会从“主力”变成“多余”。</p>
-        </section>
-
-        <section id="sec-5">
-          <h2>五、通用机器人一旦普及，体力劳动最后的避风港也没了</h2>
-          <p>很多人还在自我安慰：“AI 顶多替代坐办公室的，进工厂、送货、干体力活总还得靠人吧？”太乐观了。AI 革命绝不会永远关在电脑屏幕里，未来五到十年就是机器人全面起飞的窗口期。工厂、仓库、物流、农业、建筑，会以极快的速度换上不知疲倦的自主机器人；再往后，它们会直接走进普通家庭，包揽打扫、整理、搬运、做饭甚至养老照护。</p>
-          <p>过去机器抢走了人类的肌肉，我们还能靠大脑守住饭碗；现在 AI 正在接管大脑，等它再装上一副足够好用的机器人躯壳，人类在生产活动里的“不可替代性”就会彻底破产。真正改写社会底层的，不是聊天机器人有多聪明，而是通用机器人满大街跑的那一天。</p>
-        </section>
-
-        <section id="sec-6">
-          <h2>六、残酷的真相：未来社会根本不需要这么多人工作</h2>
-          <p>这话听起来很刺耳，但你必须直面它：当 AI 接管了绝大部分脑力活，机器人接管了绝大部分体力活，企业留着那么多员工干嘛？做慈善吗？未来一家估值惊人的公司，可能只需要几个人调度成百上千个 AI 和机器人；一座满负荷运转的工厂，不再需要密密麻麻的流水线工人；一家软件公司，根本养不起也不需要几十个程序员。</p>
-          <p>社会的生产效率会冲上天，但留给普通人的工作岗位会断崖式缩水。过去我们总习惯把失业归咎于“不够努力、不够优秀”，可未来最绝望的真相恰恰是：<strong>不是你不行，是社会真的不再需要你干活了。</strong>人类过去几百年的经济大厦，全都建在“人靠出卖劳动换工资，再用工资消费”这块地基上。当劳动本身不再值钱，这块地基迟早要塌。</p>
-        </section>
-
-        <section id="sec-7">
-          <h2>七、UBI 不是乌托邦，而是避免社会崩盘的唯一解法</h2>
-          <p>如果绝大多数人客观上已经不需要参与生产，那这些人怎么活？靠大家互相内卷去抢那 5% 的剩余岗位吗？不可能。全民基本收入（UBI）迟早会从科幻变成刚需——每个人无论工作与否，都能拿到足以覆盖基本生存的收入。</p>
-          <p>别急着骂这是“养懒汉”。先搞清楚一件事：AI 不是凭空从资本家兜里变出来的，它是吃着全人类几千年积累的知识、论文、代码、艺术作品和公共基础设施长大的。既然它是整个人类文明喂出来的果实，凭什么它创造的巨额财富只归少数握着资本、算力和股权的人独占？如果不建立新的分配机制，把生产力红利还给普通人，那技术越先进，社会撕裂就越致命。我期待的未来其实很简单：一个人不用每天卖八小时命，也能体面地拥有住房、食物和医疗保障；想工作就工作，不想工作就去研究科学、做游戏、旅行，或者干脆陪家人发呆。</p>
-        </section>
-
-        <section id="sec-8">
-          <h2>八、别再傻傻追赶 AI 了，趁早把注意力放回自己身上</h2>
-          <p>这是我最近最彻底的一次觉醒。从小到大，我们被社会这套功利脚本逼得太紧了：努力读书、努力考名校、努力找高薪、努力买房、努力把同龄人踩在脚下，仿佛人生就是一场不许停脚的无限淘汰赛。可现在回头看，在 AI 面前拼命内卷，简直像骑着自行车跟高铁赛跑——你今天熬秃了头学会的新技能，明天就被模型随手秒杀；你熬了几年才摸出来的行业经验，AI 一秒就能调用。</p>
-          <p>我不是说人不需要学习，而是必须把学习的功利壳子彻底砸碎：学习不该再是为了考试、学历和讨好老板，只该为了满足自己的好奇心。我最近开始护肤、烫发、打理形象，也开始认真过自己的日子。我想去健身、去旅行、去认识更多有趣的人，好好陪家人和宠物。我依然爱写代码、爱折腾机器人、爱研究 AI，但我绝不会为了追赶机器，把自己仅有的一次人生全烧在内卷和焦虑里。与其天天提心吊胆自己什么时候被淘汰，不如把身体养好、把生活过好、把真实的人际关系经营好，去做自己真正喜欢的事。</p>
-          <blockquote class="highlight-quote">
-            <p>说到底，我们来到这个世界，不是为了把自己活成一台更耐操的机器。</p>
-          </blockquote>
-        </section>
-
-        <section id="sec-9">
-          <h2>九、退下智慧的神坛，反而是人类最好的解脱</h2>
-          <p>我不知道 AGI 哪一天会正式降临，但我确定，现在还把 AI 当成普通软件工具看的人，注定会被时代甩在身后。我期待 AI 去攻克癌症、突破能源极限、帮人类撬开宇宙的秘密，期待机器人把所有危险、肮脏、枯燥的苦力活全部揽走，也期待每个普通人手里都能握着过去只有顶层才配拥有的超级助手。</p>
-          <p>当然，我同样清楚风险在哪：如果技术狂飙突进，而社会制度和分配规则死守着旧时代不放，财富被极少数人锁死，那迎接我们的就不是天堂，而是灾难。但即便如此，我依然对未来充满期待。过去人类花几千年建立文明，几百年跑完工业革命，几十年铺开互联网，而接下来，可能只需要短短十几年，整个世界就会彻底换一套剧本。人不该只有在创造经济价值时才配活着，2026 年不过是序幕刚拉开。</p>
-          <p>我希望自己能健健康康地活到那一天，亲眼看看这场大戏怎么收场。</p>
-          <blockquote class="highlight-quote">
-            <p>人类从智慧的神坛上退下来，根本不是什么末日。恰恰相反，只有当我们不再需要拿一整条命去换一口饭吃，人类才算真正开始享受生命。</p>
-          </blockquote>
-        </section>
-      </article>
-
+  <div id="reading-progress" aria-hidden="true"></div>
+  <main>
+    <article>
+      <header>
+        <h1>我对未来的一点看法</h1>
+        <button id="themeToggle" type="button" aria-label="切换明暗主题">深色</button>
+      </header>
+      <section id="sec-1">
+        <h2>1、未来，绝大多数人都不用上班</h2>
+        <p>我觉得 AGI 和全民基本收入（UBI）一定会来。说得再直白点，未来 95% 的脑力劳动会被 AI 取代，等通用机器人普及，95% 的体力劳动也一样。到最后，人类舍不得交出去的，恐怕主要就剩军权和政治权力了。</p>
+        <p>凭什么这么说？今年下半年，数学家和 Claude 一起给出了<a href="https://arxiv.org/abs/2612.09198">黎曼猜想的形式化证明</a>，OpenAI 又公开了<a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-13-diary-00.zh.html">《算术张量几何》</a>。连我这种给不出半点解题思路的人，都拿 Neon 去试了道悬赏 100 美元、挂了 35 年的极值图论题。题没解完，倒是跑出了一个有待复核的新上界。</p>
+        <p>到了 2027 年，很多公司会一边缩招，一边裁员。以前一个项目要十个人干半年，现在三个人带着 AI 就能按期交付。要是公司接不到更多的单子，剩下七个人怎么办？老板大概率会把人裁掉。哪怕你是公司里最会用 AI 的那个，亲手把整个部门的活儿都自动化了，也未必能保住自己的饭碗。</p>
+        <p>我估计 2028 年到 2029 年就能实现 AGI。之所以敢把时间说得这么近，很大一个原因是我非常相信 RSI，也就是递归自我改进。</p>
+        <p>现在我能让 AI 帮我改代码，那做 AI 的人呢？他们手里最好用的模型，最值得拿去干的一件事，恐怕就是研究怎么把下一代模型做得更聪明。</p>
+        <p>比如今天的 AI 想出一种新训练方法，自己写好代码，跑完实验，发现同样的算力能训练出更强的模型。等新模型出来，接着研究这个问题的，就已经是一个比它更聪明的 AI 了。这样一轮轮下去，连研发下一代 AI 要花的时间都可能越来越短。</p>
+        <p><strong>人类花了几千年才走到今天。AI 从跟人类差不多聪明，到各个领域都能赢过最顶尖的专家，可能只需要几年。</strong></p>
+        <p>假如未来几年，AI 独立做研究的能力再提升到现在的十倍，最让我期待的就是每天睡醒都能看到新发现。比如 AI 在筛选电池材料时，挑出了一种大家早就排除掉的配方。实验室测完发现跟预测对不上，结果顺着这个偏差，又找到了一个谁都没注意过的现象。</p>
+        <p>再往后，从数学、物理到生物、医学，各个领域最聪明的研究者可能都是 AI。光是弄懂它这一年发现了什么，就够人学一辈子了。</p>
+        <p>体力活也撑不了多久。<a href="https://www.nbd.com.cn/articles/2026-12-16/4679965.html">已经有人用 Skydive 操作机械臂抓积木了</a>。配上星链，快的话，2028 年就能让机器人去偏远电站巡检。到 2032 年左右，仓库老板招人前，估计得先问问租台通用机器人多少钱。</p>
+        <p>这些年份和比例都是我的估计。最先被替代的那 30% 的人，日子最难熬。政策还没跟上，房贷却一天都不会晚扣。</p>
+        <p>等到六成的活都交给了机器，工厂照常生产，原来领工资的人却没钱买了。东西卖给谁？我猜到 2035 年前后，会有国家开始按月给每个人发一份够生活的钱。想上班就上，不想上也能过日子。</p>
+        <p>我真的真的好期待未来！</p>
+        <p>一个由AI掌管的世界，我们每个人都是平权！</p>
+      </section>
+      <section id="sec-2">
+        <h2>2、以后的日子怎么过，现在又该做什么？</h2>
+        <p>估计每天想得最多的就是，今天去哪儿玩，找谁玩。也可能睡醒了又去做游戏、折腾机器人。哪怕 AI 一分钟就能做完，自己慢慢捣鼓一下午也挺开心的。</p>
+        <p>至于现在，我打算多存点钱，暂时不买房，不做大额投资。万一工作先没了，基础生活工资过几年才发，手里的钱得够自己撑过去。</p>
+        <p>还有，好好吃饭睡觉，去健身，收拾收拾自己。既然这辈子都不可能比 AI 更聪明了，干嘛还要跟它卷？把时间还给自己，让自己快乐点。</p>
+        <p>对孩子也一样。山姆·奥特曼聊到孩子时说的那几句话，我很认同。爱他，带他去看世界，支持他做自己喜欢的事。</p>
+        <figure><img src="world.png" alt="山姆·奥特曼在访谈中说，带他去看世界" width="1092" height="573"></figure>
+        <p>如果我是家长，我不会再让孩子走中式应试教育那条路。今年六岁的小孩，大学毕业都 2042 年了。连自己过几年靠什么挣钱都说不准，哪来的本事替他安排好这一辈子？</p>
+        <p>他喜欢什么，我就陪他去试。作业做不做完无所谓。下雪了，他喊我下楼玩，我就跟他去。等他写完，雪都化了。</p>
+      </section>
       <footer>
-        <span>写于 2026 · 站在 AGI 时代的门口</span>
-        <a href="#top">回到顶部 ↑</a>
+        <span>Ouse　<time datetime="2026-12-20">2026 年 12 月 20 日</time></span>
+        <a href="#top">回到顶部</a>
       </footer>
-    </main>
-
-    <aside class="toc" aria-label="文章目录">
-      <div class="toc-title">目录</div>
-      <ul>
-        <li><a href="#sec-1">一、人类只是碰巧占了空位</a></li>
-        <li><a href="#sec-2">二、应试教育沦为集体空转</a></li>
-        <li><a href="#sec-3">三、人类追不上 AI 迭代</a></li>
-        <li><a href="#sec-4">四、白领只是第一批被端上桌的</a></li>
-        <li><a href="#sec-5">五、通用机器人终结最后避风港</a></li>
-        <li><a href="#sec-6">六、社会不再需要这么多人工作</a></li>
-        <li><a href="#sec-7">七、UBI 是避免崩盘的唯一解法</a></li>
-        <li><a href="#sec-8">八、别追赶 AI，关注自己</a></li>
-        <li><a href="#sec-9">九、退下神坛反而是解脱</a></li>
-      </ul>
-    </aside>
-  </div>
-
+    </article>
+  </main>
   <script>
-    (function () {
-      const root = document.documentElement;
-      const toggleBtn = document.getElementById('themeToggle');
-      const themeIcon = document.getElementById('themeIcon');
-      const themeLabel = document.getElementById('themeLabel');
-      const progressBar = document.getElementById('progressBar');
+    const progress = document.getElementById('reading-progress');
+    function updateProgress() {
+      const range = page.scrollHeight - page.clientHeight;
+      const ratio = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 1;
+      progress.style.transform = 'scaleX(' + ratio + ')';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    window.addEventListener('pageshow', updateProgress);
+    new ResizeObserver(updateProgress).observe(document.body);
+    updateProgress();
 
-      function applyTheme(theme) {
-        root.setAttribute('data-theme', theme);
-        if (theme === 'dark') {
-          themeIcon.textContent = '☀️';
-          themeLabel.textContent = '浅色';
-        } else {
-          themeIcon.textContent = '🌙';
-          themeLabel.textContent = '深色';
-        }
-      }
-
-      const savedTheme = localStorage.getItem('agi-essay-theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
-      toggleBtn.addEventListener('click', function () {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('agi-essay-theme', next);
-        applyTheme(next);
-      });
-
-      const sections = Array.from(document.querySelectorAll('article section[id]'));
-      const tocLinks = Array.from(document.querySelectorAll('.toc a'));
-
-      function onScroll() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        progressBar.style.width = pct + '%';
-
-        let currentId = '';
-        for (const section of sections) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 140) {
-            currentId = section.id;
-          }
-        }
-        tocLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-        });
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-    })();
+    const button = document.getElementById('themeToggle');
+    function updateLabel() {
+      button.textContent = page.dataset.theme === 'dark' ? '浅色' : '深色';
+    }
+    updateLabel();
+    button.onclick = () => {
+      page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateLabel();
+      localStorage.setItem(key, page.dataset.theme);
+    };
   </script>
 </body>
 </html>
