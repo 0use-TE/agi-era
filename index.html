@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGI 时代要来了！我认为人类社会即将迎来一次彻底的改变</title>
+  <meta name="description" content="关于 AGI 时代、教育变革、机器人、UBI 与人类生活方式的思考。" />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --text-muted: #59636e;
+      --heading: #111418;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --border: rgba(31, 35, 40, 0.1);
+      --quote-bg: #f3f1ec;
+      --shadow: 0 8px 30px rgba(17, 20, 24, 0.05);
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111317;
+      --surface: #181b21;
+      --text: #d7dce3;
+      --text-muted: #8b949e;
+      --heading: #f0f4f8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --border: rgba(240, 244, 248, 0.1);
+      --quote-bg: #1d222b;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #8b5cf6);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--heading);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Page layout */
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 720px) 240px;
+      justify-content: center;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* Article header */
+    .hero {
+      margin-bottom: 2.75rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+      line-height: 1.35;
+      color: var(--heading);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.15rem;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Article body */
+    article p {
+      font-size: 1.0625rem;
+      margin-bottom: 1.2rem;
+      text-align: justify;
+      text-justify: inter-ideograph;
+    }
+
+    article section {
+      margin-top: 3rem;
+      scroll-margin-top: 5.2rem;
+    }
+
+    article h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      line-height: 1.45;
+      color: var(--heading);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      padding-left: 0.9rem;
+      border-left: 3.5px solid var(--accent);
+    }
+
+    .highlight-quote {
+      margin: 2rem 0;
+      padding: 1.25rem 1.5rem;
+      background: var(--quote-bg);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      color: var(--heading);
+      line-height: 1.8;
+    }
+
+    .highlight-quote p {
+      margin-bottom: 0;
+      font-size: inherit;
+      text-align: left;
+    }
+
+    .highlight-quote p + p {
+      margin-top: 0.65rem;
+    }
+
+    /* Table of contents */
+    .toc {
+      position: sticky;
+      top: 5rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .toc ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc a {
+      display: block;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 720px;
+      margin: 3.5rem auto 0;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: minmax(0, 720px);
+        gap: 2rem;
+        padding-top: 2rem;
+      }
+
+      .toc {
+        position: static;
+        order: -1;
+      }
+
+      .toc ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0.35rem 0.75rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .layout {
+        padding: 1.5rem 1.1rem 4rem;
+      }
+
+      article p {
+        font-size: 1.02rem;
+        text-align: left;
+      }
+
+      article h2 {
+        font-size: 1.24rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">AGI 时代思考随笔</a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明暗主题">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">深色</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <main>
+      <article>
+        <header class="hero">
+          <span class="eyebrow">Essay · 2026</span>
+          <h1>AGI 时代要来了！我认为人类社会即将迎来一次彻底的改变</h1>
+          <div class="meta">
+            <span>作者：ouse</span>
+            <span>·</span>
+            <span>约 3,400 字</span>
+            <span>·</span>
+            <span>阅读约需 7 分钟</span>
+          </div>
+        </header>
+
+        <p>最近，我越来越强烈地感觉到，AGI 时代真的要来了。</p>
+        <p>而且，我认为很多人可能还没有意识到这件事究竟意味着什么。</p>
+        <p>我们现在讨论 AI，很多人还停留在它能不能写代码、能不能画图、能不能回答问题的阶段。</p>
+        <p>但我觉得，这些都只是开始。</p>
+        <p>真正值得思考的是：如果有一天，AI 在几乎所有认知领域都超过人类，人类社会会变成什么样？</p>
+        <p>我甚至认为，我们可能正在经历人类文明有史以来最大的一次变化。</p>
+
+        <section id="sec-1">
+          <h2>一、我们可能从来就不是这个星球上最聪明的存在</h2>
+          <p>人类一直有一个默认认知：我们是地球上最聪明的物种。</p>
+          <p>我们创造了数学、物理学、计算机，建立了复杂的社会，探索了宇宙。</p>
+          <p>我们习惯站在智慧的顶端，认为其他生物与人类之间存在着巨大的认知差距。</p>
+          <p>但我觉得，这种认知可能很快就要改变了。</p>
+          <p>我们并没有证据证明，人类就是这个宇宙中最聪明的存在。</p>
+          <p>甚至在地球上，人类也只是目前已知最擅长发展复杂文明的物种，并不意味着人类的智力存在不可突破的上限。</p>
+          <p>现在，我们亲手创造了一种新的智能。</p>
+          <p>它不需要像人类一样从婴儿开始成长，不需要花费二十年接受教育，不需要通过漫长的人生积累经验。</p>
+          <p>它可以学习海量知识，可以同时研究不同领域，可以被复制，可以并行运行，还能不断升级。</p>
+          <p>一个人可能需要二十年才能成为某个领域的专家，而 AI 可以在很短时间内掌握大量相关知识。</p>
+          <p>更重要的是，人类的知识和能力无法像软件一样批量复制，但 AI 可以。</p>
+          <p>我甚至觉得，未来人类可能需要重新认识自己。</p>
+          <p>我们可能并不是智能的终点，而只是智能演化过程中的一个阶段。</p>
+        </section>
+
+        <section id="sec-2">
+          <h2>二、中国式教育，可能正在失去它存在的意义</h2>
+          <p>我认为，AGI 时代对中国社会最大的冲击之一，就是教育。</p>
+          <p>尤其是中国式应试教育。</p>
+          <p>我们从小被教育要好好学习，考上好大学，找一份好工作，然后不断努力，争取比别人更优秀。</p>
+          <p>一个孩子从小学到大学，十几年时间几乎都在重复同一件事：</p>
+          <p>上课、刷题、考试、排名、升学。</p>
+          <p>整个社会都在告诉年轻人，只有成绩好，才能拥有更好的未来。</p>
+          <p>但我想问一个问题：</p>
+          <p>如果未来 AI 什么知识都会，而且比人类学得更快、更准确，那么我们花十几年时间背诵知识、刷题、考证，到底还有多大意义？</p>
+          <p>以前，一个学生需要花十几年才能掌握大量知识，因为老师和教材是知识的重要来源。</p>
+          <p>但未来，每个人都可能拥有一个强大的私人 AI 教师。</p>
+          <p>你不懂数学，可以让 AI 教你；你想学习编程，可以让 AI 带你开发项目；你想研究物理，可以让 AI 帮你设计实验。</p>
+          <p>甚至你可以让 AI 帮你从零开始做一款游戏、一家公司，或者一个机器人。</p>
+          <p>知识获取的门槛可能会越来越低。</p>
+          <p>那么，未来的孩子为什么还要把大量时间浪费在重复刷题、机械记忆和考试排名上？</p>
+          <p>我甚至大胆预测，未来十年，中国传统教育体系可能会经历一次非常剧烈的冲击。</p>
+          <p>现在的应试教育，核心还是选拔。</p>
+          <p>通过考试把学生分成不同层次，再通过学历和学校给他们贴上不同的标签。</p>
+          <p>但当 AI 能够完成越来越多复杂的知识工作时，这套评价体系可能会越来越难以反映一个人的真实能力。</p>
+          <p>一个学生考试成绩很好，不代表他一定有创造力；一个学生不擅长考试，也不代表他没有能力创造有价值的东西。</p>
+          <p>未来真正重要的，可能是一个人能不能提出问题、解决问题、使用 AI、动手创造，以及拥有独立思考的能力。</p>
+          <p>我甚至觉得，未来我们可能需要重新思考：</p>
+          <p>一个孩子究竟有没有必要把自己最宝贵的十几年青春，都投入到一场又一场考试中？</p>
+          <p>当然，大学仍然有实验室、科研、社交、实践和学历认证等价值。但单纯依靠老师传授知识、学生背诵知识、考试检验知识的模式，可能会越来越难以适应未来。</p>
+          <p>我并不是说学习没有意义，而是说过去那套把分数、排名和学历当作人生核心目标的教育逻辑，可能正在走向终点。</p>
+        </section>
+
+        <section id="sec-3">
+          <h2>三、人类的学习速度，可能永远追不上 AI</h2>
+          <p>这是我非常担忧的一件事。</p>
+          <p>一个孩子从小学开始学习，到大学毕业，可能需要十六年以上。</p>
+          <p>但 AI 的技术迭代可能只需要几个月。</p>
+          <p>假设一个学生花费四年时间学习计算机专业，等他毕业时，AI 已经能够完成大量软件开发工作。</p>
+          <p>他在大学里学习的很多技术，可能早已被新一代工具替代。</p>
+          <p>今天学习一项技术，明天可能就有更强大的 AI 帮你完成。</p>
+          <p>今天考取的证书，未来可能不再代表多少竞争优势。</p>
+          <p>我甚至觉得，未来大学毕业生可能会面临一个非常尴尬的情况：</p>
+          <p>自己刚刚完成十几年的教育，准备进入社会，却发现社会对传统知识和技能的需求已经发生了巨大变化。</p>
+          <p>这不是学生不够努力，也不是老师教得不好。</p>
+          <p>而是人类教育体系的更新速度，可能根本追不上 AI。</p>
+          <p>过去，我们认为一个人只要不断学习，就能逐渐积累优势。</p>
+          <p>但未来可能完全不同。</p>
+          <p>你花十年成为一个专家，AI 可能已经拥有了远超你的专业能力。</p>
+          <p>人类过去赖以生存的知识优势，可能会逐渐消失。</p>
+        </section>
+
+        <section id="sec-4">
+          <h2>四、程序员、设计师、科研人员，可能都只是开始</h2>
+          <p>我自己做软件和机器人相关工作，对 AI 的变化感受非常直接。</p>
+          <p>以前开发一个软件，需要很多人分工合作。</p>
+          <p>现在 AI 已经能够完成越来越多完整的开发任务。</p>
+          <p>未来可能只需要一个人提出想法，AI 就能帮他设计、开发、测试和部署。</p>
+          <p>而且，这种能力不会只停留在编程。</p>
+          <p>设计、写作、翻译、财务、法律、科研、医学辅助，几乎所有依靠知识和经验的工作，都可能受到影响。</p>
+          <p>甚至我认为，未来很多行业可能不再需要今天这么多从业者。</p>
+          <p>一个 AI 系统可以同时服务成千上万人，而不是一个人只能服务一个客户。</p>
+          <p>它可以全天候工作，也不需要像人类一样花费大量时间培训。</p>
+          <p>更夸张的是，AI 还可能逐渐参与研发下一代 AI。</p>
+          <p>人类过去需要顶尖科学家才能完成的研究，未来可能由 AI 辅助甚至自主完成。</p>
+          <p>当 AI 开始帮助自己进化，变化可能会越来越快。</p>
+        </section>
+
+        <section id="sec-5">
+          <h2>五、然后就是通用机器人，人类的体力劳动也将受到冲击</h2>
+          <p>我认为，AI 革命不会永远停留在电脑屏幕里。</p>
+          <p>未来五到十年，机器人可能会迎来非常重要的发展。</p>
+          <p>工厂、仓库、物流、农业、建筑，都会逐渐出现更多能够自主工作的机器人。</p>
+          <p>再往后，机器人可能进入普通家庭。</p>
+          <p>打扫卫生、整理房间、搬运物品、做饭，甚至照顾老人。</p>
+          <p>过去我们认为，机器可以替代人的肌肉，但无法替代人的大脑。</p>
+          <p>现在 AI 正在挑战后者。</p>
+          <p>未来如果 AI 同时拥有强大的认知能力和机器人的身体，那么人类在生产活动中的不可替代性可能会大幅下降。</p>
+          <p>我认为，通用机器人真正普及的那一天，才是这场技术革命影响整个社会的关键时刻。</p>
+        </section>
+
+        <section id="sec-6">
+          <h2>六、未来可能根本不需要这么多人工作</h2>
+          <p>这是一个有些夸张，但我认为值得认真思考的判断。</p>
+          <p>假设未来 AI 能完成绝大多数脑力工作，机器人又能承担大量体力劳动。</p>
+          <p>那么，企业还需要那么多员工吗？</p>
+          <p>一家公司可能只需要几个人管理大量 AI 和机器人。</p>
+          <p>一个工厂可能不再需要大量工人。</p>
+          <p>一个软件公司可能不再需要几十名程序员。</p>
+          <p>社会的生产效率越来越高，但人类能够通过工作获得收入的机会，却可能越来越少。</p>
+          <p>过去我们总觉得，只要努力学习，就能找到更好的工作。</p>
+          <p>但未来可能出现一种情况：</p>
+          <p>不是你不够优秀，而是社会真的不再需要那么多劳动者。</p>
+          <p>我认为，这可能是未来十几年最严重的社会问题之一。</p>
+          <p>因为人类社会过去几百年的经济体系，基本建立在一个前提上：</p>
+          <p>大多数人需要工作，通过劳动获得收入，再用收入购买商品和服务。</p>
+          <p>但如果 AI 和机器人逐渐承担了绝大多数生产活动，这套体系可能就需要重新设计。</p>
+        </section>
+
+        <section id="sec-7">
+          <h2>七、UBI 可能不再是科幻，而是社会必须考虑的问题</h2>
+          <p>如果未来真的有大量人类不再需要参与生产，那么政府应该怎么办？</p>
+          <p>我认为，全民基本收入可能成为一个重要方向。</p>
+          <p>简单来说，就是每个人都能够获得一笔基本收入，不再完全依靠工作维持生存。</p>
+          <p>因为如果 AI 和机器人已经能够创造足够多的社会财富，那么我们就应该重新思考这些财富如何分配。</p>
+          <p>AI 的发展并不是凭空出现的。</p>
+          <p>它建立在人类几千年来积累的知识、科学研究、公共基础设施和整个文明成果之上。</p>
+          <p>那么，AI 创造的巨大财富，是否应该只属于少数拥有资本、算力和技术的人？</p>
+          <p>我认为不应该。</p>
+          <p>未来应该探索一种机制，让 AI 带来的生产力红利能够惠及普通人。</p>
+          <p>我期待未来可能出现这样的生活：</p>
+          <p>一个人不需要每天工作八小时，也能拥有基本的住房、食物、医疗和生活保障。</p>
+          <p>他可以选择工作，也可以选择不工作。</p>
+          <p>可以研究科学，可以创作游戏，可以旅行，也可以陪伴家人。</p>
+          <p>当然，这一切都需要建立在生产力足够强大、财富分配制度能够适应变化的基础上。</p>
+          <p>但我认为，这可能是人类未来必须面对的方向。</p>
+        </section>
+
+        <section id="sec-8">
+          <h2>八、与其追赶 AI，不如开始关注自己</h2>
+          <p>这是我最近最大的变化，也是我现在越来越认同的一件事。</p>
+          <p>以前我总觉得，应该不断学习，不断提升技术，不断积累经验，努力成为一个优秀的人。</p>
+          <p>从小到大，我们好像一直在被要求努力。</p>
+          <p>努力学习，努力考大学，努力找工作，努力赚钱，努力买房，努力在社会竞争中超过别人。</p>
+          <p>好像人生就是一场永远没有终点的比赛。</p>
+          <p>但现在，我越来越觉得，这种生活方式可能需要重新思考。</p>
+          <p>如果 AI 的知识储备、学习速度和工作能力都在快速超过人类，那么我们还有必要把人生全部投入到这种竞争中吗？</p>
+          <p>你今天学会的技术，明天可能就被 AI 掌握。</p>
+          <p>你花几年积累的经验，未来可能被一个 AI 系统轻松调用。</p>
+          <p>你努力追求的职业优势，可能在短时间内就发生变化。</p>
+          <p>我不是说人类不应该学习，也不是说努力没有意义。</p>
+          <p>而是我觉得，我们应该把学习的目的重新定义。</p>
+          <p>学习不应该只是为了考试、学历、工作和赚钱，更应该是为了满足自己的好奇心，让自己拥有探索世界的能力。</p>
+          <p>我最近开始护肤、烫发、打理自己的形象，也开始认真体验生活。</p>
+          <p>我想健身、旅行、认识更多有趣的人，陪伴家人和宠物。</p>
+          <p>我依然喜欢编程，喜欢机器人，也喜欢研究 AI。</p>
+          <p>但我不想为了追赶 AI，把自己的一生都消耗在学习、工作和内卷上。</p>
+          <p>我觉得，与其每天焦虑自己会不会被 AI 淘汰，不如把更多注意力放在自己身上。</p>
+          <p>保持健康，培养兴趣，建立真正的人际关系，体验不同的生活。</p>
+          <p>去做自己喜欢的事情。</p>
+          <blockquote class="highlight-quote">
+            <p>毕竟，我们活着不是为了成为一台更优秀的机器。</p>
+          </blockquote>
+        </section>
+
+        <section id="sec-9">
+          <h2>九、我真正期待的，是一个不再需要为了生存而工作的时代</h2>
+          <p>我不知道 AGI 究竟什么时候实现，也不知道超级智能什么时候出现。</p>
+          <p>但我认为，我们已经没有理由再把 AI 当成一个普通的软件工具来看待。</p>
+          <p>它可能成为人类文明发展过程中最重要的一次技术突破。</p>
+          <p>我期待 AI 能够帮助人类攻克癌症，解决能源问题，探索宇宙，发现新的物理规律。</p>
+          <p>我期待机器人承担危险、重复和枯燥的劳动。</p>
+          <p>我期待知识不再是少数人的优势，每个普通人都能够拥有顶尖的 AI 助手。</p>
+          <p>我更期待有一天，人类不再需要通过工作证明自己有价值。</p>
+          <p>当然，我也担心未来。</p>
+          <p>如果技术进步的速度远远超过社会制度的调整速度，如果 AI 创造的财富只集中在少数人手中，那么这个时代也可能带来巨大的社会问题。</p>
+          <p>但无论如何，我都希望人类能够找到一种新的生活方式。</p>
+          <p>一种不再需要为了生存而不断竞争，不再需要为了获得社会认可而拼命工作的生活方式。</p>
+          <p>未来，人类可以把更多时间留给自己。</p>
+          <p>可以旅行，可以创作，可以探索科学，可以陪伴家人，可以照顾宠物，也可以什么都不做。</p>
+          <p>人不应该只有在创造经济价值的时候，才被认为是有价值的。</p>
+          <p>也许未来几十年后，我们回头看今天，会发现 2026 年只是一个开始。</p>
+          <p>我们可能正站在 AGI 时代的门口。</p>
+          <p>过去，人类用几千年时间建立文明，用几百年时间建立工业社会，又用几十年时间建立互联网。</p>
+          <p>而接下来，我们可能只需要十几年，就会迎来一个完全不同的世界。</p>
+          <p>我不知道未来究竟会有多夸张。</p>
+          <p>但我真的很期待。</p>
+          <p>我希望自己能够健康地活着，亲眼看看这个世界最终会变成什么样。</p>
+          <blockquote class="highlight-quote">
+            <p>因为我越来越相信：人类可能不再是这个星球上最聪明的存在，但这未必是一件坏事。</p>
+            <p>也许，当我们不再需要把一生都用于生存竞争时，才有机会真正开始享受生命。</p>
+          </blockquote>
+        </section>
+      </article>
+
+      <footer>
+        <span>写于 2026 年 · 站在 AGI 时代的门口</span>
+        <a href="#top">回到顶部 ↑</a>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="文章目录">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li><a href="#sec-1">一、我们可能从来就不是最聪明的存在</a></li>
+        <li><a href="#sec-2">二、中国式教育正在失去原有意义</a></li>
+        <li><a href="#sec-3">三、人类学习速度追不上 AI</a></li>
+        <li><a href="#sec-4">四、脑力工作可能只是开始</a></li>
+        <li><a href="#sec-5">五、通用机器人与体力劳动</a></li>
+        <li><a href="#sec-6">六、未来不需要这么多人工作</a></li>
+        <li><a href="#sec-7">七、UBI 不再只是科幻</a></li>
+        <li><a href="#sec-8">八、与其追赶 AI，不如关注自己</a></li>
+        <li><a href="#sec-9">九、不再为生存而工作的时代</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+      const progressBar = document.getElementById('progressBar');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          themeIcon.textContent = '☀️';
+          themeLabel.textContent = '浅色';
+        } else {
+          themeIcon.textContent = '🌙';
+          themeLabel.textContent = '深色';
+        }
+      }
+
+      const savedTheme = localStorage.getItem('agi-essay-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+      toggleBtn.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('agi-essay-theme', next);
+        applyTheme(next);
+      });
+
+      // Reading progress & active TOC link
+      const sections = Array.from(document.querySelectorAll('article section[id]'));
+      const tocLinks = Array.from(document.querySelectorAll('.toc a'));
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = pct + '%';
+
+        let currentId = '';
+        for (const section of sections) {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= 140) {
+            currentId = section.id;
+          }
+        }
+        tocLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
